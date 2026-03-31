@@ -1,0 +1,197 @@
+:root {
+    --book-width: 400px;
+    --book-height: 320px;
+    --book-depth: 45px;
+    --accent: #DCCBAA; /* Il crema della tua copertina */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: white;
+    background-color: #000;
+    line-height: 1.2; /* Tipico dello stile Douglus */
+}
+
+/* Sfondo Blurrato come richiesto */
+.background-fixed {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('Sfondo.JPG') no-repeat center center;
+    background-size: cover;
+    filter: blur(2px) brightness(0.4); /* Blur molto spinto */
+    z-index: -1;
+    transform: scale(1.1);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* HEADER STYLE - DOUGLUS INSPIRED */
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; /* Allineato a sinistra */
+}
+
+.titles h1 {
+    font-size: clamp(3rem, 8vw, 6rem); /* Font enorme e responsive */
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.9;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: var(--accent);
+    margin-bottom: 40px;
+}
+
+/* LIBRO 3D - CENTRATO NEL BOX */
+.scene {
+    width: var(--book-width);
+    height: var(--book-height);
+    cursor: grab;
+    margin-top: 20px;
+    perspective: 2000px;
+}
+
+.book {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(-15deg) rotateY(-20deg);
+    transition: transform 0.1s ease-out;
+}
+
+.face {
+    position: absolute;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Facce del libro (Utilizzo le tue classi precedenti) */
+.front { width: var(--book-width); height: var(--book-height); background-image: url('Fronte.jpg'); transform: translateZ(calc(var(--book-depth) / 2)); }
+.back { width: var(--book-width); height: var(--book-height); background-image: url('Retro.jpg'); transform: rotateY(180deg) translateZ(calc(var(--book-depth) / 2)); }
+.spine { width: var(--book-depth); height: var(--book-height); left: calc(50% - var(--book-depth) / 2); background-image: url('Dorso.jpg'); transform: rotateY(-90deg) translateZ(calc(var(--book-width) / 2)); }
+.right { width: var(--book-depth); height: calc(var(--book-height) - 4px); top: 2px; left: calc(50% - var(--book-depth) / 2); background: #eee; transform: rotateY(90deg) translateZ(calc(var(--book-width) / 2 - 2px)); }
+.top, .bottom { width: var(--book-width); height: var(--book-depth); top: calc(50% - var(--book-depth) / 2); background: #eee; }
+.top { transform: rotateX(90deg) translateZ(calc(var(--book-height) / 2)); }
+.bottom { transform: rotateX(-90deg) translateZ(calc(var(--book-height) / 2)); }
+
+/* SEZIONI BRUTALISTE */
+section {
+    padding: 100px 0;
+    margin-top: 50px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+section h2 {
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+section p {
+    font-size: 1.5rem;
+    max-width: 800px;
+    font-weight: 300;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.8);
+}
+
+/* Layout asimmetrico per le card */
+.info-grid {
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+}
+
+.info-card {
+    max-width: 600px;
+}
+
+.info-card:nth-child(even) {
+    align-self: flex-end; /* Una a sinistra, una a destra */
+    text-align: right;
+}
+
+.info-card h3 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+footer {
+    padding: 100px 0 50px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.top-bar {
+    width: 100%;
+    /* Usiamo il colore crema 'giallino' estratto dalla copertina */
+    background-color: #DCCBAA; 
+    
+    /* Colore del testo scuro per contrasto */
+    color: #001C2C; 
+    
+    padding: 10px 0; /* Spazio sopra e sotto il testo */
+    
+    /* Posizionamento fisso in alto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Assicura che sia sopra a tutto, anche allo sfondo e al libro */
+    
+    /* Ombra leggera per profondità (opzionale) */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2); 
+    
+    /* Font pulito Sans-Serif per coerenza */
+    font-family: sans-serif;
+}
+
+.top-bar-content {
+    max-width: 1200px; /* Allineato alla larghezza del container principale */
+    margin: 0 auto;
+    padding: 0 40px; /* Padding laterale */
+    text-align: right; /* Allineato a destra come i nomi in copertina e il layout Douglus */
+    
+    /* Stile testo */
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 400;
+}
+
+/* === IMPORTANTE: CORREZIONE PER IL BODY === */
+/* Poiché la barra è fissa, dobbiamo spingere il contenuto del body verso il basso
+   di una quantità pari all'altezza della barra per non coprire l'header iniziale. */
+body {
+    /* ... i tuoi stili body esistenti ... */
+    padding-top: 40px; /* Regola questo valore in base all'altezza della tua barra */
+}
